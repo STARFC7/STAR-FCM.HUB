@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STAR FCM HUB</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #080d18;
+  color: white;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  text-align: center;
+  padding: 35px 15px 20px;
+}
+
+header h1 {
+  font-size: 36px;
+  letter-spacing: 5px;
+  color: #32caff;
+  text-shadow: 0 0 18px #168bff;
+}
+
+header p {
+  color: #a5b6d0;
+  margin-top: 12px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px;
+}
+
+.home-intro {
+  text-align: center;
+  padding: 45px 15px;
+}
+
+.home-intro h2 {
+  font-size: 32px;
+  margin-bottom: 18px;
+}
+
+.home-intro p {
+  color: #aabbd3;
+  line-height: 1.8;
+  max-width: 700px;
+  margin: auto;
+}
+
+.menu {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 25px 0 40px;
+}
+
+.menu button {
+  background: linear-gradient(145deg, #101d32, #101522);
+  border: 2px solid #168bff;
+  color: white;
+  border-radius: 22px;
+  padding: 27px 15px;
+  min-height: 135px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.menu button:hover {
+  background: #12365c;
+  transform: translateY(-4px);
+  box-shadow: 0 0 18px #168bff55;
+}
+
+.menu button span {
+  display: block;
+  color: #39d9ed;
+  font-weight: bold;
+  letter-spacing: 2px;
+  font-size: 12px;
+  margin-bottom: 14px;
+}
+
+.menu button strong {
+  font-size: 19px;
+}
+
+.page {
+  display: none;
+  animation: appear .25s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page h2 {
+  font-size: 30px;
+  margin: 20px 0;
+}
+
+.page-intro {
+  color: #aabbd3;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.back {
+  background: #102c4c;
+  border: 1px solid #28baff;
+  color: white;
+  border-radius: 10px;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-weight: bold;
+  margin: 10px 0 25px;
+}
+
+.back:hover {
+  background: #1765a0;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.card {
+  background: linear-gradient(145deg, #142b48, #101b2c);
+  border: 1px solid #347bb3;
+  border-radius: 20px;
+  padding: 25px;
+}
+
+.card h3 {
+  color: #fff;
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.card h4 {
+  color: #46e0ed;
+  font-size: 23px;
+  margin-bottom: 14px;
+}
+
+.card p, .card li {
+  color: #d0dbea;
+  line-height: 1.7;
+}
+
+.card ul {
+  padding-left: 20px;
+}
+
+footer {
+  text-align: center;
+  color: #647991;
+  padding: 35px 10px;
+}
+
+@media(max-width:600px) {
+  header h1 { font-size: 27px; }
+  .menu { grid-template-columns: 1fr; }
+  .page h2 { font-size: 25px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>STAR FCM HUB</h1>
+  <p>Your ultimate FC Mobile strategy destination.</p>
+</header>
+
+<div class="container">
+
+<!-- HOME PAGE -->
+<div id="home" class="page active">
+
+  <div class="home-intro">
+    <h2>WELCOME TO STAR FCM HUB </h2>
+    <p>
+      Welcome to your FC Mobile strategy headquarters.
+      Learn how to save resources, climb Division Rivals,
+      improve your squad OVR and discover players worth claiming.
+      Play smart, build your dream team and stay ahead of the game.
+      Your journey to a stronger squad starts here!
+    </p>
+  </div>
+
+  <div class="menu">
+    <button onclick="openPage('resources')">
+      <span>01 / SAVE SMART</span>
+      <strong>RESOURCE SAVING STRATEGY</strong>
+    </button>
+
+    <button onclick="openPage('rivals')">
+      <span>02 / PLAY & CLIMB</span>
+      <strong>DIVISION RIVALS</strong>
+    </button>
+
+    <button onclick="openPage('ovr')">
+      <span>03 / BUILD STRONG</span>
+      <strong>OVR UPGRADE STRATEGY</strong>
+    </button>
+
+    <button onclick="openPage('claim')">
+      <span>04 / DON'T MISS OUT</span>
+      <strong>MUST CLAIM PLAYERS</strong>
+    </button>
+  </div>
+</div>
+
+<!-- RESOURCE SAVING -->
+<div id="resources" class="page">
+  <button class="back" onclick="goHome()">← HOME</button>
+
+  <h2>RESOURCE SAVING STRATEGY</h2>
+  <p class="page-intro">
+    Don't spend everything as soon as you get it.
+    Build a stash, compare the rewards and spend wisely.
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <h3>STAR SHARDS</h3>
+      <h4>500 / day</h4>
+      <p>Target at least 500 Star Shards daily.
+      That's around 15,000 in 30 days.
+      Collect them from events and rewards,
+      and avoid spending blindly.</p>
+    </div>
+
+    <div class="card">
+      <h3>FC DRAFTS</h3>
+      <h4>1 per day</h4>
+      <p>Try to collect one draft every day.
+      That's around 30 drafts per month.
+      Don't open everything immediately.
+      Save for better opportunities.</p>
+    </div>
+
+    <div class="card">
+      <h3>THE 10 DRAFT RULE</h3>
+      <h4>Weekly strategy</h4>
+      <p>Open only 10 drafts in a week.
+      Save the remaining drafts for the next week.
+      Because next week might be your week to shine! 💫</p>
+    </div>
+
+    <div class="card">
+      <h3>GEMS</h3>
+      <h4>Save consistently</h4>
+      <p>Don't waste gems on every offer.
+      Compare rewards before spending.
+      Keep a reserve for worthwhile opportunities.</p>
+    </div>
+
+    <div class="card">
+      <h3>COINS</h3>
+      <h4>Spend smart</h4>
+      <p>Don't buy players just because they look attractive.
+      Check market prices, compare stats and
+      invest according to your squad needs.</p>
+    </div>
+
+    <div class="card">
+      <h3>THE GOLDEN RULE</h3>
+      <h4>BE PATIENT</h4>
+      <p>EA should give us tradable players easily first!
+      Until then, save your resources and
+      don't make unnecessary decisions.</p>
+    </div>
+  </div>
+</div>
+
+<!-- DIVISION RIVALS -->
+<div id="rivals" class="page">
+  <button class="back" onclick="goHome()">← HOME</button>
+
+  <h2>DIVISION RIVALS</h2>
+  <p class="page-intro">
+    Three different modes. Three different challenges.
+    Choose your strategy and climb the ranks!
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <h3>⚡ VS ATTACK (VSA)</h3>
+      <h4>Play fast</h4>
+      <ul>
+        <li>Focus on finishing chances.</li>
+        <li>Use players with good shooting.</li>
+        <li>Practice quick decisions.</li>
+        <li>Count every chance as a training match.</li>
+        <li>OVR matters a lot in VSA </li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>🔥 HEAD TO HEAD (H2H)</h3>
+      <h4>Play smart</h4>
+      <ul>
+        <li>Don't rush every attack.</li>
+        <li>Use passing to create space.</li>
+        <li>Keep your defensive shape.</li>
+        <li>Choose formations that suit your playstyle.</li>
+        <li> Turn on ultra-defencive formation after a lead</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>🧠 MANAGER MODE</h3>
+      <h4>Think tactically</h4>
+      <ul>
+        <li>Choose a balanced formation.</li>
+        <li>Set tactics that suit your squad.</li>
+        <li>Use suitable player positions.</li>
+        <li>Review results and adjust tactics.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- OVR UPGRADE -->
+<div id="ovr" class="page">
+  <button class="back" onclick="goHome()">← HOME</button>
+
+  <h2>OVR UPGRADE STRATEGY</h2>
+  <p class="page-intro">
+    Want to reach a higher squad OVR?
+    Every player choice matters. Upgrade with a plan.
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <h3>01 / CHECK YOUR SQUAD</h3>
+      <h4>Find weak positions</h4>
+      <p>Identify the lowest-rated positions
+      and decide where an upgrade will help most.</p>
+    </div>
+
+    <div class="card">
+      <h3>02 / COMPARE PLAYERS</h3>
+      <h4>Don't rush</h4>
+      <p>Compare base OVR, rank levels, player
+      stats and position before choosing.</p>
+    </div>
+
+    <div class="card">
+      <h3>03 / PLAN YOUR RANKS</h3>
+      <h4>Use resources wisely</h4>
+      <p>Plan player ranks and training before
+      spending valuable upgrade resources.</p>
+    </div>
+
+    <div class="card">
+      <h3>04 / THINK LONG TERM</h3>
+      <h4>Build for the future</h4>
+      <p>Don't replace a good player just for
+      a temporary upgrade. Think about your
+      full squad balance.</p>
+    </div>
+  </div>
+</div>
+
+<!-- MUST CLAIM -->
+<div id="claim" class="page">
+  <button class="back" onclick="goHome()">← HOME</button>
+
+  <h2>MUST CLAIM PLAYERS</h2>
+  <p class="page-intro">
+    Keep track of players worth claiming.
+    Never miss a valuable opportunity!
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <h3>⭐ HIGH OVR PLAYERS</h3>
+      <h4>Squad upgrades</h4>
+      <p>Look for high OVR rewards that can
+      improve your current squad.</p>
+    </div>
+
+    <div class="card">
+      <h3>🔥 META PLAYERS</h3>
+      <h4>Performance matters</h4>
+      <p>Prioritise useful stats, good gameplay
+      performance and suitable positions.</p>
+    </div>
+
+    <div class="card">
+      <h3>💎 PLAYERS YOU MUST GET</h3>
+      <h4>HIGHER RATED</h4>
+      <li>123 BALLON'DOR Baggio</li>
+      <li>123 BALLON'DOR Hakimi</li>
+      <li>123 RIVALS Buffon</li>
+      
+    </div>
+
+    <div class="card">
+      <h3>🏆 PLAYERS YOU SHOULD GET</h3>
+      <h4>CHEAP BEAST</h4>
+      <ul>
+        <li>122 SCREAM TEAM Kewell</li>
+
+       <li>122 STREET STARS Antony</li>
+
+        <li>122 BALLON'DOR Baresi.</li>
+
+        <li>122 BALLON'DOR Vithna.</li>
+      </ul>
+  </div>
+
+  </div>
+
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </div>
+
+</footer>
+
+<script>
+function openPage(pageId) {
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+
+  const selected = document.getElementById(pageId);
+
+  if (selected) {
+    selected.classList.add('active');
+  }
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goHome() {
+  openPage('home');
+}
+</script>
+
+</body>
+</html>
